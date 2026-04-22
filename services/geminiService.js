@@ -1,9 +1,14 @@
 const { GoogleGenAI } = require("@google/genai");
+const dotenv = require("dotenv");
+dotenv.config({ path: "./.env" });
+
+if (!process.env.GEMINI_API_KEY) {
+  throw new Error("GEMINI_API_KEY is missing");
+}
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
-
 const symptomAnalysisSchema = {
   type: "object",
   properties: {

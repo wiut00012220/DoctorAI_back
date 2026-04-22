@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
 const { promisify } = require("util");
 const User = require("../models/userModel");
+const Category = require("../models/categoryModel");
 const catchAsync = require("../utility/catchAsync");
 const AppError = require("../utility/appError");
 
@@ -42,6 +43,15 @@ exports.signupPatient = catchAsync(async (req, res, next) => {
 });
 
 exports.signupDoctor = catchAsync(async (req, res, next) => {
+  const category = await Category.findOne({
+    name: req.body.specialization,
+    isActive: true,
+  });
+
+  if (!category) {
+    return next(new AppError("Selected doctor category does not exist", 400));
+  }
+
   const newDoctor = await User.create({
     firstName: req.body.firstName,
     lastName: req.body.lastName,
@@ -54,7 +64,7 @@ exports.signupDoctor = catchAsync(async (req, res, next) => {
     role: "doctor",
     photo: req.body.photo,
 
-    specialization: req.body.specialization,
+    specialization: category.name,
     certificateNumber: req.body.certificateNumber,
     certificateImage: req.body.certificateImage,
     experience: req.body.experience,

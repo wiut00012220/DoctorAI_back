@@ -1,6 +1,6 @@
 const User = require("../models/userModel");
-const catchAsync = require("../utils/catchAsync");
-const AppError = require("../utils/appError");
+const catchAsync = require("../utility/catchAsync");
+const AppError = require("../utility/appError");
 
 const filterObj = (obj, ...allowedFields) => {
   const newObj = {};

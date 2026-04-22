@@ -1,5 +1,5 @@
-const catchAsync = require("../utils/catchAsync");
-const AppError = require("../utils/appError");
+const catchAsync = require("../utility/catchAsync");
+const AppError = require("../utility/appError");
 const { analyzeSymptomsWithGemini } = require("../services/geminiService");
 const {
   getRecommendedDoctors,
