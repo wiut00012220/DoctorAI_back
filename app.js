@@ -10,6 +10,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const doctorRoutes = require("./routes/doctorRoutes");
 const aiRoutes = require("./routes/aiRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
+const appointmentRoutes = require("./routes/appointmentRoutes");
 
 app.use(cors());
 app.use(express.json());
@@ -28,5 +29,6 @@ app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/doctors", doctorRoutes);
 app.use("/api/v1/ai", aiRoutes);
 app.use("/api/v1/categories", categoryRoutes);
+app.use("/api/v1/appointments", appointmentRoutes);
 
 module.exports = app;
